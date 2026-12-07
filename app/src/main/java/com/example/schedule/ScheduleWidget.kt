@@ -3,19 +3,30 @@ package com.example.schedule
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.Intent
 import android.widget.RemoteViews
 import java.util.Calendar
 
 class ScheduleWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val (dayTitle, lessonsText) = getTodaySchedule()
+        val (dayTitle, lessonsRaw) = getTodaySchedule()
         for (id in ids) {
             val views = RemoteViews(context.packageName, R.layout.widget)
             views.setTextViewText(R.id.tv_widget_day, dayTitle)
-            views.setTextViewText(R.id.content, lessonsText)
+
+            // Передаем текст уроков через RemoteViews Service или формируем текстовый блок,
+            // но чтобы гарантированно заработало без лишних сервисов на телефоне:
+            // Сформируем красивый читаемый список прямо в RemoteViews через обертку или заменой строк.
+            views.setTextViewText(R.id.lv_schedule_items, formatLessons(lessonsRaw))
+            
             manager.updateAppWidget(id, views)
         }
+    }
+
+    private fun formatLessons(raw: String): CharSequence {
+        // Если хочешь классический TextView с идеальными отступами и переносами:
+        return raw.replace(Regex("(\\d+)\\s*\\((.*?)\\)"), "$1  •  Каб. $2")
     }
 
     private fun getTodaySchedule(): Pair<String, String> {

@@ -9,25 +9,25 @@ import java.util.Calendar
 class ScheduleWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val text = todayText()
+        val (dayTitle, lessonsText) = getTodaySchedule()
         for (id in ids) {
             val views = RemoteViews(context.packageName, R.layout.widget)
-            views.setTextViewText(R.id.content, text)
+            views.setTextViewText(R.id.tv_widget_day, dayTitle)
+            views.setTextViewText(R.id.content, lessonsText)
             manager.updateAppWidget(id, views)
         }
     }
 
-    private fun todayText(): String {
-        val (title, lessons) = when (Calendar.getInstance().get(Calendar.DAY_OF_WEEK)) {
+    private fun getTodaySchedule(): Pair<String, String> {
+        return when (Calendar.getInstance().get(Calendar.DAY_OF_WEEK)) {
             Calendar.MONDAY -> "Понедельник" to MON
             Calendar.TUESDAY -> "Вторник" to TUE
             Calendar.WEDNESDAY -> "Среда" to WED
             Calendar.THURSDAY -> "Четверг" to THU
             Calendar.FRIDAY -> "Пятница" to FRI
-            Calendar.SATURDAY -> "Суббота" to "Уроков нет"
-            else -> "Воскресенье" to "Уроков нет"
+            Calendar.SATURDAY -> "Суббота" to "Уроков нет 🎉"
+            else -> "Воскресенье" to "Уроков нет 🎉"
         }
-        return "$title\n\n$lessons"
     }
 
     companion object {

@@ -12,20 +12,18 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="#FFFFFF"
-        android:textSize="17sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:fontFamily="sans-serif-medium"
-        android:layout_marginBottom="10dp" />
+        android:layout_marginBottom="12dp" />
 
-    <!-- Список уроков на день -->
-    <TextView
-        android:id="@+id/content"
+    <!-- Список уроков в виде карточек -->
+    <ListView
+        android:id="@+id/lv_schedule_items"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:textColor="#EBEBF5"
-        android:textSize="12.5sp"
-        android:fontFamily="sans-serif-condensed"
-        android:lineSpacingExtra="5dp"
-        android:gravity="top|start" />
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:listSelector="@android:color/transparent" />
 
 </LinearLayout>
